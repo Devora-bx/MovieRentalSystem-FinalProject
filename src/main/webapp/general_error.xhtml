@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" dir="rtl">
+<head>
+    <title>הדף יצא מהתסריט</title>
+    <style>
+        /* CSS variables for consistent brand identity and easy maintenance */
+        :root {
+            --primary-color: #e50914; /* Netflix-inspired cinematic red */
+            --bg-color: #000000;
+            --card-bg: #141414;
+            --text-secondary: #a3a3a3;
+        }
+        body { 
+            background-color: var(--bg-color); 
+            color: white; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            height: 100vh; 
+            margin: 0; 
+        }
+        /* Error card container with subtle hover interaction for better UX */
+        .error-card {
+            background-color: var(--card-bg);
+            padding: 3.5rem;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+            text-align: center;
+            max-width: 450px;
+            border: 1px solid #333;
+            transition: transform 0.3s ease;
+        }
+        .error-card:hover {
+            transform: translateY(-5px);
+        }
+        .icon-box {
+            font-size: 60px;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        h1 { 
+            font-size: 26px; 
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        p { 
+            font-size: 18px; 
+            color: var(--text-secondary); 
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+        }
+        /* Call-to-action button styling with focal point emphasis */
+        .btn { 
+            background-color: var(--primary-color); 
+            color: white; 
+            padding: 0.9rem 2.2rem; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-weight: bold; 
+            letter-spacing: 0.5px;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+        .btn:hover { 
+            background-color: #f40612;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-card">
+        <span class="icon-box">!</span>
+        <h1>אופס, משהו השתבש</h1>
+        <p>הדף הזה יצא מהתסריט באופן בלתי צפוי.<br/>אנחנו כבר מעדכנים את הגרסה הבאה.</p>
+        
+        <a href="/MovieRentalSystem/login.xhtml" class="btn">חזרה למסך הראשי</a>
+    </div>
+</body>
+</html>

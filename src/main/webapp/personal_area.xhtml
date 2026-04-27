@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>Personal Area - Modern Design</title>
+    <style>
+        /* CSS: Layout and background styling with heavy blur for focus on content */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            direction: rtl; margin: 0; padding: 0; min-height: 100vh;
+            display: flex; justify-content: center; color: #fff; background-color: #141414;
+        }
+        body::before {
+            content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('Gemini_Generated_Image_r6ndutr6ndutr6nd.png'); 
+            background-size: cover; background-position: center;
+            filter: blur(40px); background-color: rgba(0, 0, 0, 0.75); 
+            background-blend-mode: multiply; z-index: -1;
+        }
+        .container { max-width: 900px; width: 100%; padding: 30px 20px; box-sizing: border-box; }
+        
+        /* Profile Card Styling: Features glassmorphism and user avatar */
+        .user-profile-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .user-avatar {
+            width: 70px; height: 70px;
+            background: #e50914;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2em; font-weight: bold; color: white;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+        }
+        .user-details h2 { margin: 0; font-size: 1.5em; color: #fff; }
+        .user-details p { margin: 5px 0 0; color: #aaa; font-size: 0.9em; }
+
+        /* Navigation and container headers */
+        .header-box { 
+            display: flex; justify-content: space-between; align-items: center; 
+            margin-bottom: 20px;
+        }
+        .nav-link { 
+            color: #fff; text-decoration: none; font-size: 0.85em; padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1); border-radius: 4px; transition: 0.3s;
+        }
+        .nav-link:hover { background: #e50914; }
+
+        /* Rental History Table: Custom styles for active and returned statuses */
+        .content-card { 
+            background: rgba(0, 0, 0, 0.4); padding: 25px; border-radius: 12px;
+            border-top: 3px solid #e50914; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .history-table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        .history-table th, .history-table td { padding: 15px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .history-table th { color: #e50914; text-transform: uppercase; font-size: 0.85em; }
+        
+        .status-tag { padding: 4px 10px; border-radius: 4px; font-size: 0.75em; font-weight: bold; }
+        .status-active { background: rgba(70, 211, 105, 0.2); color: #46d369; }
+        .status-returned { background: rgba(255, 255, 255, 0.1); color: #888; }
+
+        .btn-return { 
+            background: transparent; color: #e50914; border: 1px solid #e50914;
+            padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.8em;
+            transition: 0.3s;
+        }
+        .btn-return:hover { background: #e50914; color: #fff; }
+        .msg-box { color: #46d369; text-align: center; margin-bottom: 15px; list-style: none; padding: 0; }
+    </style>
+    <script type="text/javascript">
+    // Automated polling: Refreshes user data every 5 seconds to sync with server-side changes
+    window.onload = function() {
+        setInterval(function() {
+            var btn = document.getElementById('refreshForm:refreshBtn');
+            if (btn) btn.click();
+        }, 5000);
+    };
+    </script>
+</h:head>
+<h:body>
+    <h:form id="refreshForm">
+        <h:commandButton id="refreshBtn" style="display:none">
+            <f:ajax render=":profilePanel :historyForm" />
+        </h:commandButton>
+    </h:form>
+
+    <div class="container">
+        <div class="header-box">
+            <h1 style="font-size: 1.8em; margin: 0;">איזור אישי</h1>
+            <h:form>
+                <h:commandLink value=" חזרה לקטלוג" action="catalog?faces-redirect=true" styleClass="nav-link" />
+            </h:form>
+        </div>
+
+        <h:panelGroup id="profilePanel">
+        <div class="user-profile-card">
+            <div class="user-avatar">
+                #{loginBean.username.substring(0,1).toUpperCase()}
+            </div>
+            <div class="user-details">
+                <h2>שלום, #{loginBean.username}</h2>
+                <p>סטטוס מנוי: מנוי פעיל </p>
+                <p>סרטים להחזרה: #{movieBean.rentalHistory.stream().filter(r -> !r.returned).count()}</p>
+            </div>
+        </div>
+        </h:panelGroup>
+
+        <h:messages globalOnly="true" styleClass="msg-box" />
+
+        <div class="content-card">
+            <h3 style="margin-top:0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">🎥 ההשאלות שלי</h3>
+            <h:form id="historyForm">
+                <h:dataTable value="#{movieBean.rentalHistory}" var="history" styleClass="history-table" rendered="#{not empty movieBean.rentalHistory}">
+                    <h:column>
+                        <f:facet name="header">שם הסרט</f:facet>
+                        <span style="font-weight: 500;">#{history.movieTitle}</span>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">תאריך השאלה</f:facet>
+                        <span style="color: #ccc; font-size: 0.9em;">#{history.rentalDate}</span>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">סטטוס</f:facet>
+                        <h:panelGroup rendered="#{not history.returned}">
+                            <span class="status-tag status-active">ברשותך</span>
+                        </h:panelGroup>
+                        <h:panelGroup rendered="#{history.returned}">
+                            <span class="status-tag status-returned">הוחזר</span>
+                        </h:panelGroup>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">פעולות</f:facet>
+                        <h:commandButton value="החזר סרט" action="#{movieBean.returnMovie(history)}" 
+                                         rendered="#{not history.returned}" styleClass="btn-return">
+                            <f:ajax render="@all" />
+                        </h:commandButton>
+                    </h:column>
+                </h:dataTable>
+                
+                <h:panelGroup rendered="#{empty movieBean.rentalHistory}">
+                    <p style="text-align: center; color: #666; padding: 20px;">עדיין לא השאלת סרטים במערכת.</p>
+                </h:panelGroup>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

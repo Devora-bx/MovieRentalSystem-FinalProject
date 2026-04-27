@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>ניהול מערכת - Admin Dashboard</title>
+    <style>
+        /* CSS: Dashboard layout featuring glassmorphism and cinematic dark theme */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            direction: rtl;
+            margin: 0;
+            min-height: 100vh;
+            color: #fff;
+            background-color: #000;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('Gemini_Generated_Image_r6ndutr6ndutr6nd.png');
+            background-size: cover;
+            background-position: center;
+            filter: blur(50px) brightness(0.4);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        .admin-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h1,
+        h2 {
+            font-weight: 300;
+            border-right: 4px solid #e50914;
+            padding-right: 15px;
+            margin: 0;
+        }
+
+        /* Responsive grid for the movie insertion form */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 15px;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .admin-input {
+            background: #ffffff !important;
+            border: 1px solid #ccc;
+            padding: 12px;
+            border-radius: 6px;
+            color: #000 !important;
+            width: 100%;
+            box-sizing: border-box;
+            font-weight: 600;
+        }
+
+        .btn-add {
+            background: #e50914;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 23px;
+        }
+
+        .btn-add:hover {
+            background: #ff0f1b;
+            transform: scale(1.05);
+        }
+
+        /* Inventory table styling with high-contrast administrative actions */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .admin-table th {
+            text-align: right;
+            color: #e50914;
+            padding: 12px;
+            border-bottom: 2px solid #333;
+        }
+
+        .admin-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stock-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-qty {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+        }
+
+        .btn-action {
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.85em;
+            font-weight: bold;
+            border: 1px solid;
+            background: transparent;
+        }
+
+        .btn-return {
+            border-color: #46d369;
+            color: #46d369;
+        }
+
+        .btn-delete {
+            border-color: #ff4d4d;
+            color: #ff4d4d;
+        }
+
+        summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            list-style: none;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .arrow-icon {
+            font-size: 0.8em;
+            transition: transform 0.3s;
+            color: #e50914;
+        }
+
+        details[open] summary .arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Floating system alerts for administrative feedback */
+        .system-messages {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .system-messages li {
+            background: #46d369;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: opacity 0.8s;
+        }
+
+        .system-messages li.error {
+            background: #ff4d4d;
+        }
+
+        .status-active {
+            color: #46d369;
+            font-weight: bold;
+        }
+
+        .btn-return-action {
+            background: transparent;
+            border: 1px solid #46d369;
+            color: #46d369;
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85em;
+            transition: 0.3s;
+        }
+
+        .btn-return-action:hover {
+            background: #46d369;
+            color: #000;
+        }
+    </style>
+
+    <script type="text/javascript">
+        // Automatic message dismissal logic for system alerts
+        var msgTimer = null;
+        setInterval(function () {
+            var msgs = document.getElementById('adminMessages');
+            if (msgs &amp;&amp; msgs.innerText.trim().length > 0 &amp;&amp; !msgTimer) {
+            msgTimer = setTimeout(function () {
+                msgs.style.transition = "opacity 0.8s ease";
+                msgs.style.opacity = "0";
+                setTimeout(function () {
+                    msgs.innerHTML = "";
+                    msgs.style.opacity = "1";
+                    msgTimer = null;
+                }, 800);
+            }, 3000);
+        }
+    }, 500);
+
+        // Real-time synchronization: Refreshes the administrative view every 5 seconds
+        window.onload = function () {
+            setInterval(function () {
+                var refreshBtn = document.getElementById('refreshForm:btn');
+                if (refreshBtn) refreshBtn.click();
+            }, 5000);
+        };
+    </script>
+</h:head>
+
+<h:body>
+    <h:form id="refreshForm">
+        <h:commandButton id="btn" action="#{movieBean.refreshCatalog}" style="display:none">
+            <f:ajax execute="@this" render=":inventoryForm :rentalsForm" />
+        </h:commandButton>
+    </h:form>
+
+    <h:messages id="adminMessages" globalOnly="true" showDetail="true" showSummary="false"
+        styleClass="system-messages" />
+
+    <div class="container">
+        <h:form id="logoutForm">
+            <h:commandButton value="התנתקות" action="#{loginBean.logout}"
+                style="background: none; border: 1px solid #e50914; color: #e50914; padding: 8px 15px; cursor: pointer; border-radius: 5px; float: left;" />
+        </h:form>
+
+        <h1 style="margin-bottom: 40px;">לוח בקרה - מנהל מערכת</h1>
+
+        <div class="admin-card">
+            <h2>➕ הוספת סרט חדש</h2>
+            <h:form id="addMovieForm">
+                <div class="form-grid">
+                    <div class="input-wrapper">
+                        <label>שם הסרט</label>
+                        <h:inputText id="movieTitle" value="#{movieBean.newMovieTitle}" styleClass="admin-input" />
+                    </div>
+                    <div class="input-wrapper">
+                        <label>קטגוריה</label>
+                        <h:selectOneMenu id="movieCategory" value="#{movieBean.newMovieCategory}"
+                            styleClass="admin-input">
+                            <f:selectItem itemLabel="-- בחר קטגוריה --" itemValue="" noSelectionOption="true" />
+                            <f:selectItem itemLabel="פעולה" itemValue="פעולה" />
+                            <f:selectItem itemLabel="דרמה" itemValue="דרמה" />
+                            <f:selectItem itemLabel="מדע בדיוני" itemValue="מדע בדיוני" />
+                        </h:selectOneMenu>
+                    </div>
+                    <div class="input-wrapper">
+                        <label>מלאי</label>
+                        <h:inputText id="movieStock" value="#{movieBean.newMovieStock}" styleClass="admin-input" />
+                    </div>
+                    <h:commandButton value="הוסף" action="#{movieBean.addNewMovie}" styleClass="btn-add">
+                        <f:ajax execute="@form" render="@form :inventoryForm :rentalsForm :adminMessages" />
+                    </h:commandButton>
+                </div>
+            </h:form>
+        </div>
+
+        <div class="admin-card">
+            <details>
+                <summary>
+                    <h2>📊 ניהול מלאי</h2>
+                    <span class="arrow-icon">▼</span>
+                </summary>
+                <h:form id="inventoryForm">
+                    <h:commandButton id="refreshAllBtn" style="display:none">
+                        <f:ajax render="@form :rentalsForm" />
+                    </h:commandButton>
+
+                    <h:dataTable value="#{movieBean.movies}" var="m" styleClass="admin-table">
+                        <h:column>
+                            <f:facet name="header">סרט</f:facet><b>#{m.title}</b>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">מלאי</f:facet>
+                            <div class="stock-control">
+                                <h:commandButton value="-" action="#{movieBean.decrementStock(m)}" styleClass="btn-qty">
+                                    <f:ajax render="@form :adminMessages" />
+                                </h:commandButton>
+                                <span>#{m.stock}</span>
+                                <h:commandButton value="+" action="#{movieBean.incrementStock(m)}" styleClass="btn-qty">
+                                    <f:ajax render="@form :adminMessages" />
+                                </h:commandButton>
+                            </div>
+                        </h:column>
+                        <h:column>
+                            <h:commandButton value="מחק" action="#{movieBean.deleteMovie(m)}"
+                                styleClass="btn-action btn-delete" onclick="return confirm('בטוח?');">
+                                <f:ajax render="@form :rentalsForm :adminMessages" />
+                            </h:commandButton>
+                        </h:column>
+                    </h:dataTable>
+                </h:form>
+            </details>
+        </div>
+
+        <div class="admin-card">
+            <details>
+                <summary>
+                    <h2>📦 ניהול השאלות פעילות</h2>
+                    <span class="arrow-icon">▼</span>
+                </summary>
+                <h:form id="rentalsForm">
+                    <h:dataTable value="#{movieBean.allActiveRentals}" var="rental" styleClass="admin-table"
+                        rendered="#{not empty movieBean.allActiveRentals}">
+                        <h:column>
+                            <f:facet name="header">משתמש</f:facet>#{rental.username}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">סרט</f:facet>#{rental.movieTitle}
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">פעולה</f:facet>
+                            <h:commandButton value="סמן החזרה" action="#{movieBean.returnMovie(rental)}"
+                                styleClass="btn-return-action">
+                                <f:ajax render="@form :inventoryForm :adminMessages" />
+                            </h:commandButton>
+                        </h:column>
+                    </h:dataTable>
+                    <h:panelGroup rendered="#{empty movieBean.allActiveRentals}">
+                        <p style="text-align: center; color: #666; padding: 30px; font-size: 1.1em;">אין השאלות פעילות כרגע.</p>
+                    </h:panelGroup>
+                </h:form>
+            </details>
+        </div>
+    </div>
+</h:body>
+</html>

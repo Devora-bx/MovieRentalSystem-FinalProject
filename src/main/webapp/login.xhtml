@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>כניסה למערכת השאלת סרטים</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&amp;display=swap" rel="stylesheet" />
+    <style>
+        /* CSS Styling for a modern glassmorphism interface */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            direction: rtl; 
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            /* Background image with linear gradient overlay */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                        url('Gemini_Generated_Image_r6ndutr6ndutr6nd.png') no-repeat center center fixed; 
+            background-size: cover;
+            position: relative; 
+        }
+
+        /* Top-right branding logo */
+        .top-right-logo {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-family: 'Anton', sans-serif;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            user-select: none;
+            pointer-events: none; 
+            z-index: 10;
+        }
+        
+        .logo-movie { color: #e50914; } 
+        .logo-rental { color: #ffffff; } 
+
+        /* Centralized login container with backdrop blur */
+        .login-container { 
+            padding: 40px; 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(15px); 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+            width: 350px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            z-index: 1;
+        }
+
+        h2 { margin-bottom: 30px; font-weight: 300; letter-spacing: 1px; }
+
+        .input-group { margin-bottom: 20px; text-align: right; }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            box-sizing: border-box;
+            color: #141414;
+            font-weight: 500;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #e50914; 
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .login-btn:hover { background-color: #b20710; }
+
+        .catalog-link { 
+            margin-top: 20px; 
+            display: inline-block; 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 0.9em;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        
+        .catalog-link:hover { opacity: 1; text-decoration: underline; }
+
+        .footer-links {
+            margin-top: 20px;
+            font-size: 0.85em;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 15px;
+        }
+
+        .footer-links a { 
+            color: #aaa; 
+            text-decoration: none; 
+            margin: 0 5px; 
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .footer-links a:hover { 
+            color: white; 
+            text-decoration: underline; 
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="top-right-logo">
+        <span class="logo-movie">Movie</span><span class="logo-rental">Rental</span>
+    </div>
+
+    <div class="login-container">
+        <h2>התחברות</h2>
+        
+        <h:form id="loginForm">
+            <h:messages id="messages" 
+            showDetail="true" 
+            showSummary="false" 
+            globalOnly="false" 
+            style="color: #ff4d4d; list-style: none; padding: 0; text-align: center; margin-bottom: 15px;" />
+            
+            <div class="input-group">
+                שם משתמש
+                <h:inputText id="user" value="#{loginBean.username}" required="true" 
+                             requiredMessage="יש להזין שם משתמש" styleClass="input-field" />
+            </div>
+            
+            <div class="input-group">
+                סיסמה
+                <h:inputSecret id="pass" value="#{loginBean.password}" required="true" 
+                               requiredMessage="יש להזין סיסמה" styleClass="input-field" />
+            </div>
+            
+            <h:commandButton value="התחבר" action="#{loginBean.login}" styleClass="login-btn" />
+            
+            <br/>
+            <h:commandLink value="צפייה בקטלוג הסרטים" action="#{loginBean.viewCatalog}" 
+                           immediate="true" styleClass="catalog-link" />
+            
+            <div class="footer-links">
+                <h:link value="משתמש חדש? הירשם" outcome="register" />
+                <span> | </span>
+                <h:link value="שכחתי סיסמה" outcome="forgotPassword" />
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

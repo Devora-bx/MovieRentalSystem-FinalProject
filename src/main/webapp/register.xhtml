@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>הרשמה למערכת</title>
+    <style>
+        /* CSS Styling: Consistent Netflix-inspired theme using glassmorphism */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            direction: rtl; 
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            /* Background configuration using a collage image with dark gradient overlay */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), 
+                        url('Gemini_Generated_Image_r6ndutr6ndutr6nd.png') no-repeat center center fixed; 
+            background-size: cover;
+        }
+
+        /* Container for the registration form with blur effect */
+        .login-container { 
+            padding: 40px; 
+            background: rgba(255, 255, 255, 0.1); 
+            backdrop-filter: blur(15px); 
+            border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+            width: 350px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        h2 { margin-bottom: 30px; font-weight: 300; letter-spacing: 1px; }
+
+        .input-group { margin-bottom: 20px; text-align: right; }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        /* Styling for the primary registration action button */
+        .register-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            background-color: #e50914; 
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover { background-color: #b20710; }
+
+        .back-link { 
+            margin-top: 25px; 
+            display: inline-block; 
+            color: #aaa; 
+            text-decoration: none; 
+            font-size: 0.85em;
+        }
+        
+        .back-link:hover { color: white; text-decoration: underline; }
+
+        /* Error message list styling */
+        .error-messages { 
+            list-style: none; 
+            padding: 0; 
+            margin-bottom: 20px; 
+            color: #ff4d4d;
+            font-size: 0.9em;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div class="login-container">
+        <h2>יצירת חשבון חדש</h2>
+        
+        <h:form id="registerForm">
+            <h:messages id="msgs" styleClass="error-messages" globalOnly="false" showDetail="true" />
+            
+            <div class="input-group">
+                שם משתמש
+                <h:inputText id="username" 
+                             value="#{loginBean.username}" 
+                             required="true" 
+                             requiredMessage="יש להזין שם משתמש" 
+                             styleClass="input-field" />
+            </div>
+            
+            <div class="input-group">
+                סיסמה
+                <h:inputSecret id="password" 
+                               value="#{loginBean.password}" 
+                               required="true" 
+                               requiredMessage="יש להזין סיסמה" 
+                               styleClass="input-field" />
+            </div>
+            
+            <h:commandButton value="הירשם עכשיו" 
+                             action="#{loginBean.register}" 
+                             styleClass="register-btn" />
+            
+            <br/>
+            <h:commandLink value="חזור להתחברות" 
+                           action="login?faces-redirect=true" 
+                           immediate="true" 
+                           styleClass="back-link" />
+        </h:form>
+    </div>
+</h:body>
+</html>

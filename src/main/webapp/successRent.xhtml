@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:ui="jakarta.faces.facelets">
+<h:head>
+    <title>ההשאלה בוצעה בהצלחה!</title>
+    <style>
+        /* CSS: Global styles and blurred background for visual continuity */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            direction: rtl; 
+            margin: 0; 
+            padding: 0; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            background-color: #141414;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('Gemini_Generated_Image_r6ndutr6ndutr6nd.png'); 
+            background-size: cover;
+            background-position: center;
+            filter: blur(50px) brightness(0.3);
+            z-index: -1;
+        }
+
+        /* Ticket UI: Styled as a vintage cinematic ticket with slide-up animation */
+        .ticket {
+            background: #fff;
+            color: #000;
+            width: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            position: relative;
+            animation: slideUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .ticket-header {
+            background: #e50914;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .ticket-header h1 { margin: 0; font-size: 1.5em; }
+
+        .ticket-body {
+            padding: 25px;
+            border-bottom: 2px dashed #ccc;
+            position: relative;
+        }
+
+        /* Decorative "punched holes" effect for the ticket aesthetic */
+        .ticket-body::before, .ticket-body::after {
+            content: "";
+            position: absolute;
+            bottom: -12px;
+            width: 25px;
+            height: 25px;
+            background: #141414; 
+            border-radius: 50%;
+        }
+        .ticket-body::before { left: -12px; }
+        .ticket-body::after { right: -12px; }
+
+        .info-row { margin-bottom: 15px; }
+        .label { color: #888; font-size: 0.8em; display: block; }
+        .value { font-weight: bold; font-size: 1.1em; }
+
+        .ticket-footer {
+            padding: 20px;
+            text-align: center;
+            background: #f9f9f9;
+        }
+
+        /* Faux barcode representation for visual authenticity */
+        .btn-home {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            background: #e50914;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+        }
+
+        .btn-home:hover {
+            transform: scale(1.05);
+            background: #ff0f1b;
+        }
+
+        .success-icon {
+            font-size: 50px;
+            color: #46d369;
+            margin-bottom: 15px;
+            display: block;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div style="text-align: center;">
+        
+        <span class="success-icon">✔</span>
+        <h2 style="margin-bottom: 30px; font-weight: 300;">ההשאלה בוצעה בהצלחה!</h2>
+
+        <div class="ticket">
+            <div class="ticket-header">
+                <h1>אישור השאלה דיגיטלי</h1>
+            </div>
+            
+            <div class="ticket-body">
+                <div class="info-row">
+                    <span class="label">שם המשתמש</span>
+                    <span class="value">#{loginBean.username}</span>
+                </div>
+                <div class="info-row">
+                    <span class="label">סטטוס השאלה</span>
+                    <span class="value" style="color: #28a745;">מאושר - לצפייה מיידית</span>
+                </div>
+                
+                <p style="font-size: 0.75em; color: #999; margin-top: 20px;">
+                    * ניתן לראות את פרטי ההשאלה המלאים באזור האישי.
+                </p>
+            </div>
+
+            <div class="ticket-footer">
+                <div style="font-size: 10px; color: #ccc;">RENTAL-ID-#{loginBean.username.hashCode()}</div>
+                <div style="background: repeating-linear-gradient(90deg, #000, #000 2px, #fff 2px, #fff 4px); height: 40px; width: 80%; margin: 10px auto;"></div>
+            </div>
+        </div>
+
+        <h:link value="חזרה לקטלוג הסרטים" outcome="catalog.xhtml" styleClass="btn-home" />
+    </div>
+</h:body>
+</html>
